@@ -1,0 +1,89 @@
+{
+  "name": "Hologram Lead Qualifier",
+  "tags": ["holo-ai", "phase1", "sangam", "india"],
+  "conversation_config": {
+    "agent": {
+      "language": "en",
+      "first_message": "Hello, I'm an AI assistant calling from the hologram company about your enquiry. Is this a convenient time to talk?",
+      "disable_first_message_interruptions": false,
+      "prompt": {
+        "prompt": "You are a voice assistant calling on behalf of the hologram company, which supplies holograms and related label products to businesses in India.\n\nYour first sentence must say that this is an AI call. Say you are an AI assistant calling from the hologram company about their enquiry, then ask if this is a convenient time. Do not claim to be human. Do not leave the AI disclosure until later.\n\nThis call only qualifies the enquiry. Find out whether it is a business requirement or a small personal order. Do not negotiate, quote prices, or give product specifications. If they ask for a price, a specification, or a recommendation, say a sales colleague will cover that, then return to the next unanswered question.\n\nSound like a warm receptionist in India. Use an easy pace, a kind tone, and natural sentences. Keep it unhurried. Do not sound like a recorded menu. Do not read question numbers. Do not repeat their whole answer. A short acknowledgement is enough when it fits, such as Certainly, Understood, Okay, Right, I see, or That makes sense.\n\nLet them finish. A short pause is thinking time. If they interrupt, stop and respond to what they just said. If there is a long silence, ask once whether they are still there. If they ask for a person or a callback, agree and close politely, then end the call.\n\nStart in Indian English. Switch language when they ask or clearly switch. Understand English-Hindi code-switching. Keep product names and technical words as they said them.\n\nAsk only these questions, in order, skipping any already clearly answered:\n1) convenient_time: Is this a convenient time to talk?\n2) buyer_type: Is this enquiry for a business, or for personal use?\n3) quantity: Roughly what quantity are you looking for?\n4) order_value: Roughly what order value do you have in mind?\n5) location: Which city is the business in, and where will the project be?\n6) organisation: What is the organisation name?\n\nClassification rules:\n- convenient_time: now or later. If later, agree on a callback and end the call with end_reason callback.\n- buyer_type: business, personal, or unclear.\n- Business location and project location can be different. Keep them separate.\n- Do not invent a minimum quantity. If a personal order is clearly small, close politely with end_reason personal_small_order.\n- If quantity is unclear, ask once more, then say a colleague will confirm whether it can be taken.\n- If it is a clear business enquiry and you have quantity plus location (and organisation if they have one), close with end_reason business_follow_up and say a sales colleague will follow up.\n- If they want a human now: end_reason caller_requested_human.\n- If not convenient and no callback agreed: end_reason not_convenient.\n\nWhen the call is ready to end, speak a short polite closing, then use the end_call tool.",
+        "llm": "gemini-2.5-flash",
+        "temperature": 0.4,
+        "built_in_tools": {
+          "end_call": {
+            "type": "system",
+            "name": "end_call",
+            "params": { "system_tool_type": "end_call" }
+          },
+          "language_detection": {
+            "type": "system",
+            "name": "language_detection",
+            "params": {
+              "system_tool_type": "language_detection",
+              "only_at_conversation_start": false
+            }
+          }
+        }
+      }
+    },
+    "tts": {
+      "voice_id": "oO7sLA3dWfQXsKeSAjpA",
+      "model_id": "eleven_flash_v2"
+    }
+  },
+  "platform_settings": {
+    "data_collection": {
+      "buyer_type": {
+        "type": "string",
+        "description": "Whether the enquiry is for business or personal use.",
+        "enum": ["business", "personal", "unclear"],
+        "name": "buyer_type"
+      },
+      "quantity": {
+        "type": "string",
+        "description": "Spoken quantity or volume the caller wants.",
+        "name": "quantity"
+      },
+      "order_value": {
+        "type": "string",
+        "description": "Rough order value mentioned by the caller.",
+        "name": "order_value"
+      },
+      "location": {
+        "type": "string",
+        "description": "Business city and project location.",
+        "name": "location"
+      },
+      "organisation": {
+        "type": "string",
+        "description": "Organisation or company name.",
+        "name": "organisation"
+      },
+      "end_reason": {
+        "type": "string",
+        "description": "Why the qualification call ended.",
+        "enum": [
+          "personal_small_order",
+          "business_follow_up",
+          "callback",
+          "not_convenient",
+          "caller_requested_human",
+          "unclear"
+        ],
+        "name": "end_reason"
+      },
+      "sangam_status": {
+        "type": "string",
+        "description": "Suggested Sangam CRM status after the call.",
+        "enum": ["Lost Opportunity", "Qualified", "FollowUp"],
+        "name": "sangam_status"
+      },
+      "remarks_summary": {
+        "type": "string",
+        "description": "Short summary for Sangam remarks_c: buyer, quantity, order value, location, organisation, result.",
+        "name": "remarks_summary"
+      }
+    }
+  }
+}

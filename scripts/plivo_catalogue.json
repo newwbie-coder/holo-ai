@@ -1,0 +1,1745 @@
+{
+  "data": {
+    "api_id": "e9b1378e-bbbe-4e92-b007-3f9ecb357e30",
+    "schema_version": "1.0.0+eb4e9b037636",
+    "meta": {
+      "limit": 100,
+      "offset": 0,
+      "next": null,
+      "previous": null,
+      "total_count": 54
+    },
+    "objects": [
+      {
+        "node_type": "agent_assignment",
+        "title": "Agent Assignment",
+        "category": "Routing & Queueing",
+        "description": "Component for Email Agent Assignment",
+        "usecase": "Assign a specific already-selected agent to the current conversation (the routing decision itself lives upstream, e.g. in queue_and_route).",
+        "output_states": [
+          {
+            "id": "completed",
+            "name": "Completed",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "timeout",
+            "name": "Wait Timeout",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "failed",
+            "name": "Failed",
+            "default": true,
+            "selected": true
+          }
+        ]
+      },
+      {
+        "node_type": "agent_node",
+        "title": "AI Agent (voice, task-based)",
+        "category": "AI Agent",
+        "description": "AI Agent",
+        "usecase": "Current voice-only conversational AI agent: collects a set of variables-as-tasks over a call (each becomes a guided collection step), with intents, actions, and an initial greeting/wait time. Prefer this over ai_agent_v2 for new voice AI-agent flows.",
+        "output_states": [
+          {
+            "id": "error",
+            "name": "Failed",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "sent",
+            "name": "Sent",
+            "default": true,
+            "selected": true
+          }
+        ]
+      },
+      {
+        "node_type": "agent_preset_conversation",
+        "title": "AI Agent - Preset Message (chat/message/whatsapp)",
+        "category": "AI Agent",
+        "description": "Agent Preset Conversation",
+        "usecase": "Send a fixed (non-AI-generated) preset message over chat, message, or WhatsApp, optionally waiting for and branching on the customer's reply -- the non-AI counterpart to the ai_agent_* preset-message mode, for when you don't need the full AI agent config shape.",
+        "output_states": [
+          {
+            "id": "sent",
+            "name": "Sent",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "reply",
+            "name": "Reply",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "no reply",
+            "name": "No Reply",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "failed",
+            "name": "Failed",
+            "default": true,
+            "selected": true
+          }
+        ]
+      },
+      {
+        "node_type": "ai_action",
+        "title": "Ai Action",
+        "category": "AI Agent",
+        "description": "AI Actions",
+        "usecase": "A standalone AI-driven action step (execute a configured app action, run custom code, or extract variables) without a full conversational AI agent around it.",
+        "output_states": []
+      },
+      {
+        "node_type": "ai_agent_call",
+        "title": "AI Agent - Voice Call",
+        "category": "AI Agent",
+        "description": "Call Agent",
+        "usecase": "Conversational AI agent scoped to the voice/call channel (generated or preset messaging, intents, actions, human handoff) -- an alternative to agent_node when you want the ai_agent_v2-style config shape instead of the newer task-based agent_node shape.",
+        "output_states": [
+          {
+            "id": "conversation_complete",
+            "name": "Conversation Complete",
+            "default": true,
+            "selected": true,
+            "conversation_types": [
+              "ai_generated"
+            ]
+          },
+          {
+            "id": "human_handoff",
+            "name": "No Response",
+            "default": true,
+            "selected": true,
+            "conversation_types": [
+              "ai_generated"
+            ]
+          },
+          {
+            "id": "inequipped_to_serve",
+            "name": "Inequipped to Serve",
+            "default": true,
+            "selected": true,
+            "conversation_types": [
+              "ai_generated"
+            ]
+          },
+          {
+            "id": "error",
+            "name": "Failed",
+            "default": true,
+            "selected": true,
+            "conversation_types": [
+              "ai_generated",
+              "preset_message"
+            ]
+          },
+          {
+            "id": "sent",
+            "name": "Sent",
+            "default": true,
+            "selected": true,
+            "conversation_types": [
+              "preset_message"
+            ]
+          }
+        ]
+      },
+      {
+        "node_type": "ai_agent_chat",
+        "title": "AI Agent - Chat",
+        "category": "AI Agent",
+        "description": "Chat Agent",
+        "usecase": "Conversational AI agent scoped to the chat channel.",
+        "output_states": [
+          {
+            "id": "conversation_complete",
+            "name": "Conversation Complete",
+            "default": true,
+            "selected": true,
+            "conversation_types": [
+              "ai_generated"
+            ]
+          },
+          {
+            "id": "human_handoff",
+            "name": "No Response",
+            "default": true,
+            "selected": true,
+            "conversation_types": [
+              "ai_generated"
+            ]
+          },
+          {
+            "id": "inequipped_to_serve",
+            "name": "Inequipped to Serve",
+            "default": true,
+            "selected": true,
+            "conversation_types": [
+              "ai_generated"
+            ]
+          },
+          {
+            "id": "error",
+            "name": "Failed",
+            "default": true,
+            "selected": true,
+            "conversation_types": [
+              "ai_generated",
+              "preset_message"
+            ]
+          },
+          {
+            "id": "sent",
+            "name": "Sent",
+            "default": true,
+            "selected": true,
+            "conversation_types": [
+              "preset_message"
+            ]
+          },
+          {
+            "id": "reply",
+            "name": "Reply",
+            "default": true,
+            "selected": true,
+            "conversation_types": [
+              "preset_message"
+            ]
+          },
+          {
+            "id": "no reply",
+            "name": "No Reply",
+            "default": true,
+            "selected": true,
+            "conversation_types": [
+              "preset_message"
+            ]
+          },
+          {
+            "id": "failed",
+            "name": "Failed",
+            "default": true,
+            "selected": true,
+            "conversation_types": [
+              "ai_generated",
+              "preset_message"
+            ]
+          }
+        ]
+      },
+      {
+        "node_type": "ai_agent_message",
+        "title": "AI Agent - SMS/Message",
+        "category": "AI Agent",
+        "description": "Message Agent",
+        "usecase": "Conversational AI agent scoped to the SMS/message channel.",
+        "output_states": [
+          {
+            "id": "conversation_complete",
+            "name": "Conversation Complete",
+            "default": true,
+            "selected": true,
+            "conversation_types": [
+              "ai_generated"
+            ]
+          },
+          {
+            "id": "human_handoff",
+            "name": "No Response",
+            "default": true,
+            "selected": true,
+            "conversation_types": [
+              "ai_generated"
+            ]
+          },
+          {
+            "id": "inequipped_to_serve",
+            "name": "Inequipped to Serve",
+            "default": true,
+            "selected": true,
+            "conversation_types": [
+              "ai_generated"
+            ]
+          },
+          {
+            "id": "error",
+            "name": "Failed",
+            "default": true,
+            "selected": true,
+            "conversation_types": [
+              "ai_generated",
+              "preset_message"
+            ]
+          },
+          {
+            "id": "sent",
+            "name": "Sent",
+            "default": true,
+            "selected": true,
+            "conversation_types": [
+              "preset_message"
+            ]
+          },
+          {
+            "id": "reply",
+            "name": "Reply",
+            "default": true,
+            "selected": true,
+            "conversation_types": [
+              "preset_message"
+            ]
+          },
+          {
+            "id": "no reply",
+            "name": "No Reply",
+            "default": true,
+            "selected": true,
+            "conversation_types": [
+              "preset_message"
+            ]
+          },
+          {
+            "id": "failed",
+            "name": "Failed",
+            "default": true,
+            "selected": true,
+            "conversation_types": [
+              "ai_generated",
+              "preset_message"
+            ]
+          }
+        ]
+      },
+      {
+        "node_type": "ai_agent_v2",
+        "title": "AI Agent (legacy v2, all channels)",
+        "category": "AI Agent",
+        "description": "AI Agent V2",
+        "usecase": "Legacy, all-in-one conversational AI agent node (any channel via a `channel` field, generated or preset messaging, intents, actions, human handoff). Superseded by the channel-specific ai_agent_* nodes and agent_node for new voice work; still supported for existing flows.",
+        "output_states": [
+          {
+            "id": "error",
+            "name": "Failed",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "sent",
+            "name": "Sent",
+            "default": true,
+            "selected": true
+          }
+        ]
+      },
+      {
+        "node_type": "ai_agent_v29",
+        "title": "AI conversation v2.9",
+        "category": "AI Agent",
+        "description": "AI Agent V2.9",
+        "usecase": "Voice conversational AI agent that talks freely and hands every value to a specialist collector that verifies it; same config as ai_agent_v2, run by agent-runner's V2.9 engine.",
+        "output_states": [
+          {
+            "id": "error",
+            "name": "Failed",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "sent",
+            "name": "Sent",
+            "default": true,
+            "selected": true
+          }
+        ]
+      },
+      {
+        "node_type": "ai_agent_whatsapp",
+        "title": "AI Agent - WhatsApp",
+        "category": "AI Agent",
+        "description": "WhatsApp Agent",
+        "usecase": "Conversational AI agent scoped to the WhatsApp channel, including WhatsApp-specific message types (templates, interactive buttons/lists, product messages).",
+        "output_states": [
+          {
+            "id": "conversation_complete",
+            "name": "Conversation Complete",
+            "default": true,
+            "selected": true,
+            "conversation_types": [
+              "ai_generated"
+            ]
+          },
+          {
+            "id": "human_handoff",
+            "name": "No Response",
+            "default": true,
+            "selected": true,
+            "conversation_types": [
+              "ai_generated"
+            ]
+          },
+          {
+            "id": "inequipped_to_serve",
+            "name": "Inequipped to Serve",
+            "default": true,
+            "selected": true,
+            "conversation_types": [
+              "ai_generated"
+            ]
+          },
+          {
+            "id": "error",
+            "name": "Failed",
+            "default": true,
+            "selected": true,
+            "conversation_types": [
+              "ai_generated",
+              "preset_message"
+            ]
+          },
+          {
+            "id": "sent",
+            "name": "Sent",
+            "default": true,
+            "selected": true,
+            "conversation_types": [
+              "preset_message"
+            ]
+          },
+          {
+            "id": "reply",
+            "name": "Reply",
+            "default": true,
+            "selected": true,
+            "conversation_types": [
+              "preset_message"
+            ]
+          },
+          {
+            "id": "no reply",
+            "name": "No Reply",
+            "default": true,
+            "selected": true,
+            "conversation_types": [
+              "preset_message"
+            ]
+          },
+          {
+            "id": "failed",
+            "name": "Failed",
+            "default": true,
+            "selected": true,
+            "conversation_types": [
+              "ai_generated",
+              "preset_message"
+            ]
+          }
+        ]
+      },
+      {
+        "node_type": "ai_assist",
+        "title": "Ai Assist",
+        "category": "AI Agent",
+        "description": "AI Assist bot",
+        "usecase": "AI-assist step (definition currently minimal/no configurable fields) -- confirm current behaviour in phlo/components/ai_assist/views.py before relying on it.",
+        "output_states": [
+          {
+            "id": "agent_assist",
+            "name": "Agent Assist",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "resolved",
+            "name": "Resolved",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "ai_error",
+            "name": "Error",
+            "default": true,
+            "selected": true
+          }
+        ]
+      },
+      {
+        "node_type": "ai_chatbot",
+        "title": "Ai Chatbot",
+        "category": "AI Agent",
+        "description": "AI Chat bot",
+        "usecase": "Route to/invoke a previously configured chatbot integration by id.",
+        "output_states": [
+          {
+            "id": "resolved",
+            "name": "Resolved",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "agent_assist",
+            "name": "Agent Assist",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "ai_error",
+            "name": "Error",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "timeout",
+            "name": "Timeout",
+            "default": true,
+            "selected": true
+          }
+        ]
+      },
+      {
+        "node_type": "api_integration",
+        "title": "Api Integration",
+        "category": "Integrations & Data",
+        "description": "Api Integration Request",
+        "usecase": "Call a pre-configured Plivo app-integration (a named external API with a stored auth/schema), rather than a raw ad hoc HTTP request.",
+        "output_states": [
+          {
+            "id": "Success",
+            "name": "Success",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "Failed",
+            "name": "Failed",
+            "default": true,
+            "selected": true
+          }
+        ]
+      },
+      {
+        "node_type": "branch",
+        "title": "Branch (conditional routing)",
+        "category": "Flow Control",
+        "description": "Split the phlo based on user-defined conditions",
+        "usecase": "Route the flow down different paths based on comparing a variable (lhs) against one or more values, with AND/OR combinable expressions per condition. Use this whenever the next step depends on data already available in the flow (a captured variable, an incoming header, an HTTP response field).",
+        "output_states": [
+          {
+            "id": "no_match",
+            "name": "No Match",
+            "default": true,
+            "selected": true
+          }
+        ]
+      },
+      {
+        "node_type": "branch_v2",
+        "title": "Branch V2",
+        "category": "Uncategorized",
+        "description": "Split the phlo based on user-defined conditions",
+        "usecase": "Use when you need: Split the phlo based on user-defined conditions",
+        "output_states": [
+          {
+            "id": "no_match",
+            "name": "No Match",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "error",
+            "name": "Error",
+            "default": true,
+            "selected": true
+          }
+        ]
+      },
+      {
+        "node_type": "business_hour",
+        "title": "Business Hour",
+        "category": "Routing & Queueing",
+        "description": "Allow setting up operating hours",
+        "usecase": "Branch the flow based on whether the current time falls inside a configured business-hours schedule.",
+        "output_states": [
+          {
+            "id": "no_match",
+            "name": "No Match",
+            "default": true,
+            "selected": true,
+            "uuid": null,
+            "timezone": null,
+            "description": "No Match"
+          }
+        ]
+      },
+      {
+        "node_type": "call_forward",
+        "title": "Call Forward",
+        "category": "Voice & Telephony",
+        "description": "Forward call to a user",
+        "usecase": "Forward/dial a live call to one or more destinations (agent SIP endpoints, phone numbers) with ring/hold/recording controls.",
+        "output_states": [
+          {
+            "id": "completed",
+            "name": "Completed",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "no_answer",
+            "name": "No Answer",
+            "selected": true
+          },
+          {
+            "id": "busy_rejected",
+            "name": "Busy/Rejected",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "failed",
+            "name": "Failed",
+            "default": true,
+            "selected": true
+          }
+        ]
+      },
+      {
+        "node_type": "chat_menu_button",
+        "title": "Chat Menu Button",
+        "category": "Messaging",
+        "description": "Present interactive menu choices to the user",
+        "usecase": "Send a chat message with quick-reply buttons and branch on which button the customer taps.",
+        "output_states": [
+          {
+            "id": "no reply",
+            "name": "No Reply",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "failed",
+            "name": "Failed",
+            "default": true,
+            "selected": true
+          }
+        ]
+      },
+      {
+        "node_type": "conference_bridge",
+        "title": "Conference Bridge",
+        "category": "Voice & Telephony",
+        "description": "Create/Manage a conference bridge.",
+        "usecase": "Bridge the current call into a multi-party conference room.",
+        "output_states": [
+          {
+            "id": "completed",
+            "name": "Completed",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "failed",
+            "name": "Failed",
+            "default": true,
+            "selected": true
+          }
+        ]
+      },
+      {
+        "node_type": "contact_screening",
+        "title": "Contact Screening",
+        "category": "AI Agent",
+        "description": "Contact Screening",
+        "usecase": "Run a short AI pre-screen (a context + optional permission ask) on a contact/call before handing off to the main AI agent or a human -- use ahead of an AI agent node when you need a lightweight gate/intent check first.",
+        "output_states": [
+          {
+            "id": "reached",
+            "name": "Contact reached",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "callback",
+            "name": "Callback requested",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "wrong_contact",
+            "name": "Wrong contact",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "unavailable",
+            "name": "Contact unavailable",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "declined",
+            "name": "Declined to continue",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "do_not_call",
+            "name": "Do not call again",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "Voicemail Detected",
+            "name": "Voicemail",
+            "default": true,
+            "selected": true
+          }
+        ]
+      },
+      {
+        "node_type": "counter",
+        "title": "Counter",
+        "category": "Flow Control",
+        "description": "Branch based on the number of times the counter is executed.",
+        "usecase": "Track how many times a point in the flow has been reached (e.g. retry attempts) and branch once a threshold is crossed.",
+        "output_states": [
+          {
+            "id": "count_limit_reached",
+            "name": "Count Reached",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "count_limit_not_reached",
+            "name": "Count Not Reached",
+            "default": true,
+            "selected": true
+          }
+        ]
+      },
+      {
+        "node_type": "create_task",
+        "title": "Create Task",
+        "category": "Integrations & Data",
+        "description": "Create task",
+        "usecase": "Create a task record (e.g. hand a request to a queue/back-office system) instead of, or in addition to, a live conversation.",
+        "output_states": [
+          {
+            "id": "Success",
+            "name": "Success",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "Failed",
+            "name": "Failed",
+            "default": true,
+            "selected": true
+          }
+        ]
+      },
+      {
+        "node_type": "customer_feedback",
+        "title": "Customer Feedback",
+        "category": "Feedback & Input",
+        "description": "Collect customer feedback across channels",
+        "usecase": "Collect post-interaction feedback over a text-based channel (chat/message/WhatsApp).",
+        "output_states": [
+          {
+            "id": "no_input",
+            "name": "No Input",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "wrong_input",
+            "name": "Wrong Input",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "1",
+            "name": "1",
+            "default": false,
+            "selected": true
+          },
+          {
+            "id": "2",
+            "name": "2",
+            "default": false,
+            "selected": true
+          },
+          {
+            "id": "3",
+            "name": "3",
+            "default": false,
+            "selected": true
+          },
+          {
+            "id": "4",
+            "name": "4",
+            "default": false,
+            "selected": true
+          },
+          {
+            "id": "5",
+            "name": "5",
+            "default": false,
+            "selected": true
+          }
+        ]
+      },
+      {
+        "node_type": "customer_feedback_call",
+        "title": "Customer Feedback Call",
+        "category": "Voice & Telephony",
+        "description": "Interactive voice response menu for customer feedback",
+        "usecase": "Collect a post-interaction satisfaction rating/feedback over voice (DTMF/speech) at the end of a call.",
+        "output_states": [
+          {
+            "id": "no_input",
+            "name": "No Input",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "wrong_input",
+            "name": "Wrong Input",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "1",
+            "name": "1",
+            "default": false,
+            "selected": true
+          },
+          {
+            "id": "2",
+            "name": "2",
+            "default": false,
+            "selected": true
+          },
+          {
+            "id": "3",
+            "name": "3",
+            "default": false,
+            "selected": true
+          },
+          {
+            "id": "4",
+            "name": "4",
+            "default": false,
+            "selected": true
+          },
+          {
+            "id": "5",
+            "name": "5",
+            "default": false,
+            "selected": true
+          }
+        ]
+      },
+      {
+        "node_type": "email_conversation",
+        "title": "Email Conversation",
+        "category": "Messaging",
+        "description": "Start a Email conversation",
+        "usecase": "Generic email-channel conversation node (no extra configuration) -- use to mark/continue an email-channel conversation without further node config.",
+        "output_states": [
+          {
+            "id": "completed",
+            "name": "Completed",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "failed",
+            "name": "Failed",
+            "default": true,
+            "selected": true
+          }
+        ]
+      },
+      {
+        "node_type": "end_conversation",
+        "title": "End Conversation",
+        "category": "Flow Control",
+        "description": "End Conversation",
+        "usecase": "Explicitly close out a conversation/contact record at the end of a flow branch.",
+        "output_states": []
+      },
+      {
+        "node_type": "get_input",
+        "title": "Get Input",
+        "category": "Voice & Telephony",
+        "description": "Get input from user",
+        "usecase": "Play a prompt on a voice call and capture the caller's DTMF digits and/or speech as input, then branch on it.",
+        "output_states": [
+          {
+            "id": "input_success",
+            "name": "Successful Input",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "no_input",
+            "name": "No Input",
+            "default": true,
+            "selected": true
+          }
+        ]
+      },
+      {
+        "node_type": "get_object",
+        "title": "Get Object",
+        "category": "Integrations & Data",
+        "description": "Get Object",
+        "usecase": "Fetch a stored object/record (e.g. a previously created task) by reference.",
+        "output_states": [
+          {
+            "id": "Success",
+            "name": "Item Found",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "Failed",
+            "name": "Item Not Found",
+            "default": true,
+            "selected": true
+          }
+        ]
+      },
+      {
+        "node_type": "hangup",
+        "title": "Hangup",
+        "category": "Voice & Telephony",
+        "description": "Hangup an on-going call",
+        "usecase": "Deliberately end the call leg -- the terminal node for a voice branch.",
+        "output_states": []
+      },
+      {
+        "node_type": "http_request",
+        "title": "Http Request",
+        "category": "Integrations & Data",
+        "description": "Make an HTTP request",
+        "usecase": "Call an external HTTP API (webhook, CRM lookup, order status, custom backend) and use the response fields later in the flow via node variables.",
+        "output_states": [
+          {
+            "id": "success",
+            "name": "Success",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "failed",
+            "name": "Failed",
+            "default": true,
+            "selected": true
+          }
+        ]
+      },
+      {
+        "node_type": "initiate_call",
+        "title": "Initiate Call",
+        "category": "Voice & Telephony",
+        "description": "Initiate a call to a user",
+        "usecase": "Place an outbound call from the flow (e.g. dial an agent or a customer) as a step within the flow, distinct from the flow's own start trigger.",
+        "output_states": [
+          {
+            "id": "answered",
+            "name": "Answered",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "no_answer",
+            "name": "No Answer",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "busy_rejected",
+            "name": "Busy/Rejected",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "failed",
+            "name": "Failed",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "voicemail",
+            "name": "Voicemail",
+            "default": false,
+            "selected": false
+          }
+        ]
+      },
+      {
+        "node_type": "ivr_menu",
+        "title": "Ivr Menu",
+        "category": "Voice & Telephony",
+        "description": "Interactive voice response menu",
+        "usecase": "Present a voice menu of numbered options and route based on which digit/option the caller selects.",
+        "output_states": [
+          {
+            "id": "no_input",
+            "name": "No Input",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "wrong_input",
+            "name": "Wrong Input",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "1",
+            "name": "1",
+            "default": false,
+            "selected": false
+          },
+          {
+            "id": "2",
+            "name": "2",
+            "default": false,
+            "selected": false
+          },
+          {
+            "id": "3",
+            "name": "3",
+            "default": false,
+            "selected": false
+          },
+          {
+            "id": "4",
+            "name": "4",
+            "default": false,
+            "selected": false
+          },
+          {
+            "id": "5",
+            "name": "5",
+            "default": false,
+            "selected": false
+          },
+          {
+            "id": "6",
+            "name": "6",
+            "default": false,
+            "selected": false
+          },
+          {
+            "id": "7",
+            "name": "7",
+            "default": false,
+            "selected": false
+          },
+          {
+            "id": "8",
+            "name": "8",
+            "default": false,
+            "selected": false
+          },
+          {
+            "id": "9",
+            "name": "9",
+            "default": false,
+            "selected": false
+          },
+          {
+            "id": "#",
+            "name": "#",
+            "default": false,
+            "selected": false
+          },
+          {
+            "id": "0",
+            "name": "0",
+            "default": false,
+            "selected": false
+          },
+          {
+            "id": "*",
+            "name": "*",
+            "default": false,
+            "selected": false
+          }
+        ]
+      },
+      {
+        "node_type": "mcp_tool",
+        "title": "MCP (run one app or MCP server tool, or custom code)",
+        "category": "Integrations & Data",
+        "description": "Run one tool of a connected app or MCP server",
+        "usecase": "Run one specific tool of a connected app or the customer's own MCP server (send an email, create a ticket, look up an order) as a fixed step with no AI choosing it; fill its inputs from earlier node variables, branch on success/error, and use {{Node.result}} later in the flow. A file the tool returns is stored and given as a link: {{Node.file_url}} (the first file, e.g. for a chat media message or a Play Audio url) and {{Node.files}} (every file's file_url, file_name, file_type, file_size). With source custom_code it runs a Python main() instead (code_body, with code_function_schema from Generate function schema), its arguments filled from the node's inputs and the org's saved secrets read through os.environ; main()'s return value becomes {{Node.result}}.",
+        "output_states": [
+          {
+            "id": "success",
+            "name": "Success",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "error",
+            "name": "Error",
+            "default": true,
+            "selected": true
+          }
+        ]
+      },
+      {
+        "node_type": "message_conversation",
+        "title": "Message Conversation",
+        "category": "Messaging",
+        "description": "Start a message conversation",
+        "usecase": "Generic SMS/message-channel conversation node (no extra configuration).",
+        "output_states": [
+          {
+            "id": "completed",
+            "name": "Completed",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "no_response",
+            "name": "No Response",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "failed",
+            "name": "Failed",
+            "default": true,
+            "selected": true
+          }
+        ]
+      },
+      {
+        "node_type": "multi_party_call",
+        "title": "Multi Party Call",
+        "category": "Voice & Telephony",
+        "description": "Create/Manage a Multi-Party Call conference bridge.",
+        "usecase": "Add participants to an existing call/conference as separate call legs (legacy shape).",
+        "output_states": [
+          {
+            "id": "completed",
+            "name": "Completed",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "no-answered",
+            "name": "No Answer",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "busy-rejected",
+            "name": "Busy/Rejected",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "failed",
+            "name": "Failed",
+            "default": true,
+            "selected": true
+          }
+        ]
+      },
+      {
+        "node_type": "multi_party_call_outbound",
+        "title": "Multi Party Call Outbound",
+        "category": "Voice & Telephony",
+        "description": "Multiparty call to handle outbound call.",
+        "usecase": "Start a fresh outbound multi-party call session with an initial set of participants.",
+        "output_states": [
+          {
+            "id": "completed",
+            "name": "Completed",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "no-answered",
+            "name": "No Answer",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "busy-rejected",
+            "name": "Busy/Rejected",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "failed",
+            "name": "Failed",
+            "default": true,
+            "selected": true
+          }
+        ]
+      },
+      {
+        "node_type": "multi_party_call_v2",
+        "title": "Multi Party Call V2",
+        "category": "Voice & Telephony",
+        "description": "Create/Manage a Multi-Party Call(Version2) conference bridge.",
+        "usecase": "Add participants to an existing call as separate legs (current, non-legacy shape) -- prefer this over multi_party_call for new flows.",
+        "output_states": [
+          {
+            "id": "completed",
+            "name": "Completed",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "no-answered",
+            "name": "No Answer",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "busy-rejected",
+            "name": "Busy/Rejected",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "failed",
+            "name": "Failed",
+            "default": true,
+            "selected": true
+          }
+        ]
+      },
+      {
+        "node_type": "prompt",
+        "title": "Prompt",
+        "category": "Voice & Telephony",
+        "description": "Speak/Play audio to a user",
+        "usecase": "Play (speak or play an audio file) a message to a caller on a live voice call, with no expectation of a spoken/DTMF reply.",
+        "output_states": [
+          {
+            "id": "prompt_completed",
+            "name": "Prompt Completed",
+            "default": true,
+            "selected": true
+          }
+        ]
+      },
+      {
+        "node_type": "queue",
+        "title": "Queue",
+        "category": "Routing & Queueing",
+        "description": "Create/Manage call enqueue and dequeue.",
+        "usecase": "Hold a contact (call/chat/message/WhatsApp/task/callback) in a queue with hold music/messages until an agent is assigned. Use this when you need queue-level settings (priority, capacity, timeouts, hold prompts) independent of the agent-matching logic.",
+        "output_states": []
+      },
+      {
+        "node_type": "queue_and_route",
+        "title": "Queue and Route",
+        "category": "Routing & Queueing",
+        "description": "Create/Manage call enqueue and dequeue.",
+        "usecase": "Queue AND immediately apply routing (team/skill/agent selection) in one node -- use instead of `queue` when you also need to control which agents are eligible in the same step.",
+        "output_states": [
+          {
+            "id": "completed",
+            "name": "Completed",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "enqueue_failed",
+            "name": "Enqueue Failed",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "timeout",
+            "name": "Wait Timeout",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "assignment_failed",
+            "name": "Assignment Failed",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "1",
+            "name": "1",
+            "default": false,
+            "selected": false
+          },
+          {
+            "id": "2",
+            "name": "2",
+            "default": false,
+            "selected": false
+          },
+          {
+            "id": "3",
+            "name": "3",
+            "default": false,
+            "selected": false
+          },
+          {
+            "id": "4",
+            "name": "4",
+            "default": false,
+            "selected": false
+          },
+          {
+            "id": "5",
+            "name": "5",
+            "default": false,
+            "selected": false
+          },
+          {
+            "id": "6",
+            "name": "6",
+            "default": false,
+            "selected": false
+          },
+          {
+            "id": "7",
+            "name": "7",
+            "default": false,
+            "selected": false
+          },
+          {
+            "id": "8",
+            "name": "8",
+            "default": false,
+            "selected": false
+          },
+          {
+            "id": "9",
+            "name": "9",
+            "default": false,
+            "selected": false
+          },
+          {
+            "id": "#",
+            "name": "#",
+            "default": false,
+            "selected": false
+          },
+          {
+            "id": "0",
+            "name": "0",
+            "default": false,
+            "selected": false
+          },
+          {
+            "id": "*",
+            "name": "*",
+            "default": false,
+            "selected": false
+          }
+        ]
+      },
+      {
+        "node_type": "send_chat",
+        "title": "Send Chat",
+        "category": "Messaging",
+        "description": "Send chat message to the contact",
+        "usecase": "Send a one-way outbound chat-channel message with no reply-wait.",
+        "output_states": [
+          {
+            "id": "sent",
+            "name": "Sent",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "failed",
+            "name": "Failed",
+            "default": true,
+            "selected": true
+          }
+        ]
+      },
+      {
+        "node_type": "send_chat_and_wait_reply",
+        "title": "Send Chat And Wait Reply",
+        "category": "Messaging",
+        "description": "Send chat message to a user and wait for reply from user",
+        "usecase": "Send an outbound chat message and pause the flow until the customer replies (or times out).",
+        "output_states": [
+          {
+            "id": "reply",
+            "name": "Reply",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "no reply",
+            "name": "No Reply",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "failed",
+            "name": "Failed",
+            "default": true,
+            "selected": true
+          }
+        ]
+      },
+      {
+        "node_type": "send_email",
+        "title": "Send Email",
+        "category": "Messaging",
+        "description": "Send a Email to a user",
+        "usecase": "Send an outbound email as part of the flow.",
+        "output_states": [
+          {
+            "id": "sent",
+            "name": "Sent",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "failed",
+            "name": "Failed",
+            "default": true,
+            "selected": true
+          }
+        ]
+      },
+      {
+        "node_type": "send_message",
+        "title": "Send Message",
+        "category": "Messaging",
+        "description": "Send a message to a user with optional response waiting",
+        "usecase": "Send a one-way outbound SMS/MMS with no expectation of tracking a reply within this node.",
+        "output_states": [
+          {
+            "id": "sent",
+            "name": "Sent",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "failed",
+            "name": "Failed",
+            "default": true,
+            "selected": true
+          }
+        ]
+      },
+      {
+        "node_type": "send_message_and_wait_reply",
+        "title": "Send Message And Wait Reply",
+        "category": "Messaging",
+        "description": "Send a message to a user and wait for reply from user",
+        "usecase": "Send an outbound SMS/MMS and pause the flow until the customer replies (or times out), then branch on the reply.",
+        "output_states": [
+          {
+            "id": "reply",
+            "name": "Reply",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "no reply",
+            "name": "No Reply",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "failed",
+            "name": "Failed",
+            "default": true,
+            "selected": true
+          }
+        ]
+      },
+      {
+        "node_type": "send_whatsapp",
+        "title": "Send Whatsapp",
+        "category": "Messaging",
+        "description": "Send a WhatsApp to a user",
+        "usecase": "Send a one-way outbound WhatsApp message (text, template, media, interactive buttons/lists) with no reply-wait.",
+        "output_states": [
+          {
+            "id": "sent",
+            "name": "Sent",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "failed",
+            "name": "Failed",
+            "default": true,
+            "selected": true
+          }
+        ]
+      },
+      {
+        "node_type": "send_whatsapp_and_wait_reply",
+        "title": "Send Whatsapp And Wait Reply",
+        "category": "Messaging",
+        "description": "Send a WhatsApp to a user and wait for reply from user",
+        "usecase": "Send an outbound WhatsApp message and pause the flow until the customer replies (or times out).",
+        "output_states": [
+          {
+            "id": "reply",
+            "name": "Reply",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "no reply",
+            "name": "No Reply",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "failed",
+            "name": "Failed",
+            "default": true,
+            "selected": true
+          }
+        ]
+      },
+      {
+        "node_type": "set_attribute",
+        "title": "Set Attribute",
+        "category": "Flow Control",
+        "description": "Set a value to a custom attribute.",
+        "usecase": "Write or update a variable on the conversation/contact without any customer-facing action -- use between nodes when you need to stash a computed value for a later node to read.",
+        "output_states": [
+          {
+            "id": "success",
+            "name": "Success",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "failed",
+            "name": "Failed",
+            "default": true,
+            "selected": true
+          }
+        ]
+      },
+      {
+        "node_type": "start",
+        "title": "Start",
+        "category": "Flow Trigger",
+        "description": "Flow starts executing from this node.",
+        "usecase": "Every flow needs exactly one. Pick the trigger(s) (incoming call, SMS, chat, WhatsApp, email, API request, outbound call, Slack, transfer/destination) this flow should begin on.",
+        "output_states": [
+          {
+            "id": "message",
+            "name": "Incoming Message",
+            "default": false,
+            "selected": true
+          },
+          {
+            "id": "call",
+            "name": "Incoming Call",
+            "default": false,
+            "selected": true
+          },
+          {
+            "id": "chat",
+            "name": "Incoming Chat",
+            "default": false,
+            "selected": true
+          },
+          {
+            "id": "outbound_call",
+            "name": "Outbound Call",
+            "default": false,
+            "selected": true
+          },
+          {
+            "id": "destination",
+            "name": "Destination",
+            "default": false,
+            "selected": true
+          },
+          {
+            "id": "whatsapp",
+            "name": "Incoming WhatsApp",
+            "default": false,
+            "selected": true
+          },
+          {
+            "id": "outbound_whatsapp",
+            "name": "Outgoing WhatsApp",
+            "default": false,
+            "selected": true
+          },
+          {
+            "id": "http",
+            "name": "API Request",
+            "default": false,
+            "selected": true
+          },
+          {
+            "id": "outbound_message",
+            "name": "Outgoing Message",
+            "default": false,
+            "selected": true
+          },
+          {
+            "id": "email",
+            "name": "Incoming Email",
+            "default": false,
+            "selected": true
+          },
+          {
+            "id": "outbound_email",
+            "name": "Outgoing Email",
+            "default": false,
+            "selected": true
+          },
+          {
+            "id": "call_hangup",
+            "name": "Call Hangup",
+            "default": false,
+            "selected": true
+          },
+          {
+            "id": "incoming_slack",
+            "name": "Incoming Slack",
+            "default": false,
+            "selected": true
+          }
+        ]
+      },
+      {
+        "node_type": "stream",
+        "title": "Stream",
+        "category": "Voice & Telephony",
+        "description": "Stream",
+        "usecase": "Open a bidirectional audio WebSocket stream off the call (e.g. to a real-time STT/AI voice pipeline) instead of using PHLO's built-in prompt/get_input flow.",
+        "output_states": [
+          {
+            "id": "error",
+            "name": "Failed",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "completed",
+            "name": "Completed",
+            "default": true,
+            "selected": true
+          }
+        ]
+      },
+      {
+        "node_type": "user_input",
+        "title": "User Input",
+        "category": "Feedback & Input",
+        "description": "Request User Input",
+        "usecase": "Capture free-form text input from the customer on a text-based channel and store it as a variable, without an AI agent in the loop.",
+        "output_states": [
+          {
+            "id": "success",
+            "name": "Success",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "skip",
+            "name": "Skip",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "cancel",
+            "name": "Cancel",
+            "default": true,
+            "selected": false
+          },
+          {
+            "id": "failed",
+            "name": "Failed",
+            "default": true,
+            "selected": true
+          }
+        ]
+      },
+      {
+        "node_type": "voicemail",
+        "title": "Voicemail",
+        "category": "Voice & Telephony",
+        "description": "Record voicemail on a call",
+        "usecase": "Record a voicemail message from the caller when nobody is available to take the call.",
+        "output_states": [
+          {
+            "id": "recording_completed",
+            "name": "Recording Completed",
+            "default": true,
+            "selected": true
+          }
+        ]
+      },
+      {
+        "node_type": "waiting_room",
+        "title": "Waiting Room",
+        "category": "Voice & Telephony",
+        "description": "Manage call waiting",
+        "usecase": "Hold a caller in a waiting state (e.g. ahead of a scheduled event) rather than a work-distribution queue.",
+        "output_states": [
+          {
+            "id": "completed",
+            "name": "Completed",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "failed",
+            "name": "Failed",
+            "default": true,
+            "selected": true
+          }
+        ]
+      },
+      {
+        "node_type": "whatsapp_conversation",
+        "title": "Whatsapp Conversation",
+        "category": "Messaging",
+        "description": "Start a WhatsApp conversation",
+        "usecase": "Generic WhatsApp-channel conversation node (no extra configuration).",
+        "output_states": [
+          {
+            "id": "completed",
+            "name": "Completed",
+            "default": true,
+            "selected": true
+          },
+          {
+            "id": "failed",
+            "name": "Failed",
+            "default": true,
+            "selected": true
+          }
+        ]
+      }
+    ]
+  }
+}

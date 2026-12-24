@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Holo AI voice lab</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <p class="eyebrow">Lead qualification lab</p>
+      <h1>Holo AI</h1>
+    </div>
+    <p id="storage" class="storage">Loading</p>
+  </header>
+
+  <main>
+    <section class="panel" id="setup-panel">
+      <h2>Call setup</h2>
+      <div class="grid">
+        <label class="wide">Lead
+          <select id="lead"></select>
+        </label>
+        <label>Provider
+          <select id="provider"></select>
+        </label>
+        <label>Voice
+          <select id="voice"></select>
+        </label>
+        <label>Language
+          <select id="language"></select>
+        </label>
+      </div>
+      <p class="note" id="lead-note"></p>
+      <p class="note" id="provider-note"></p>
+      <button id="start" class="primary" type="button">Start conversation</button>
+    </section>
+
+    <section class="panel live" id="live-panel" hidden>
+      <div class="live-head">
+        <div>
+          <p id="state" class="state">Idle</p>
+          <p id="call-meta" class="meta"></p>
+        </div>
+        <p id="timer" class="timer">00:00</p>
+      </div>
+      <div class="controls">
+        <button id="mute" type="button">Mute microphone</button>
+        <button id="end" class="danger" type="button">End call</button>
+      </div>
+      <ol id="transcript" class="transcript"></ol>
+    </section>
+
+    <section class="panel" id="review-panel" hidden>
+      <h2>Evaluation</h2>
+      <form id="evaluation">
+        <div class="scores" id="scores"></div>
+        <label>Observations
+          <textarea id="observations" rows="4" placeholder="What sounded human, and where did it break?"></textarea>
+        </label>
+        <button type="submit">Save evaluation</button>
+      </form>
+      <p id="eval-status" class="note"></p>
+    </section>
+  </main>
+  <p id="error" class="error" hidden></p>
+  <script src="/static/app.js?v=7" type="module"></script>
+</body>
+</html>
